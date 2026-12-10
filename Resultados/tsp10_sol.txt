@@ -1,0 +1,3 @@
+
+[TSP] Tiempo requerido solventar TSP con 10 ciudades: 0.030412 secs con 50 hormigas, 1 Threads y 1000 iteraciones.
+      Mejor solución encontrada con longitud 96.0: Ciudades Visitadas: 10 Camino: 1-[14]->5-[12]->7-[14]->8-[13]->3-[11]->2-[9]->9-[10]->6-[4]->0-[6]->4-[3]->1 ==> 96.

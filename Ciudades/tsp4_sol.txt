@@ -1,0 +1,2 @@
+[TSP] Tiempo requerido solventar TSP con 4 ciudades: 0.025000 secs con 10 hormigas, 1 Threads y 100 iteraciones.
+      Mejor solucion encontrada con longitud 9.0: Ciudades Visitadas: 4 Camino: 2-[2]->3-[1]->0-[2]->1-[4]->2 ==> 9.
