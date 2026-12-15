@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Todos los hilos (1-2-4-8)" type="CompoundRunConfigurationType">
+    <toRun name="AntTspSec 1 hilos" type="CLionNativeAppRunConfigurationType" />
+    <toRun name="AntTspSec 2 hilos" type="CLionNativeAppRunConfigurationType" />
+    <toRun name="AntTspSec 4 hilos" type="CLionNativeAppRunConfigurationType" />
+    <toRun name="AntTspSec 8 hilos" type="CLionNativeAppRunConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

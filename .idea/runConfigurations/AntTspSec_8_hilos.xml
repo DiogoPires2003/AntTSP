@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AntTspSec 8 hilos" type="CLionNativeAppRunConfigurationType" PROGRAM_PARAMS="-c Ciudades/tsp50.txt -t 8" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$" PASS_PARENT_ENVS_2="true" PROJECT_NAME="AntTSP" TARGET_NAME="AntTspSec" CONFIG_NAME="AntTspSec" version="1" RUN_PATH="$PROJECT_DIR$/AntTspSec" RUN_TARGET_PROJECT_NAME="AntTSP" RUN_TARGET_NAME="AntTspSec">
+    <method v="2">
+      <option name="CLION.COMPOUND.BUILD" enabled="true" />
+    </method>
+  </configuration>
+</component>
