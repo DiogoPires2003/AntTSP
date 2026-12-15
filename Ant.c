@@ -148,7 +148,6 @@ int SeleccionarCiudadNoVisitadaMasCercana(PtrAnt ant, int current)
 }
 
 /* Simula la evaporación natural de las feromonas. Evita que las decisiones antiguas dominen indefinidamente. */
-// Cada hilo evapora solo sus filas [fila_ini, fila_fin), así ningún otro hilo escribe en ellas.
 void EvaporarFeromonas(int fila_ini, int fila_fin)
 {
     for(int i=fila_ini; i < fila_fin; i++)
@@ -166,7 +165,6 @@ void EvaporarFeromonas(int fila_ini, int fila_fin)
 /* Cada hormiga refuerza las aristas utilizadas en su solución. Las rutas más cortas depositan
    más cantidad de feromona. */
 
-// cambio de passar matriz entera al main a passar una porcion a cada hilo
 void DepositarFeromonas(int fila_ini, int fila_fin)
 {
     for(int k=0; k<NHormigas; k++)
