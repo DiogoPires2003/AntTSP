@@ -150,7 +150,12 @@ int SeleccionarCiudadNoVisitadaMasCercana(PtrAnt ant, int current)
 /* Simula la evaporación natural de las feromonas. Evita que las decisiones antiguas dominen indefinidamente. */
 void EvaporarFeromonas(void)
 {
-    for(int i=0; i < NCiudades; i++)
+    EvaporarFeromonasFilas(0, NCiudades);
+}
+
+void EvaporarFeromonasFilas(int fila_ini, int fila_fin)
+{
+    for(int i=fila_ini; i < fila_fin; i++)
     {
         for(int j=0; j < NCiudades; j++)
         {
@@ -167,6 +172,11 @@ void EvaporarFeromonas(void)
 
 void DepositarFeromonas(void)
 {
+    DepositarFeromonasFilas(0, NCiudades);
+}
+
+void DepositarFeromonasFilas(int fila_ini, int fila_fin)
+{
     for(int k=0; k<NHormigas; k++)
     {
         double contribution = DQ / Hormigas[k].Longitud;
@@ -176,13 +186,19 @@ void DepositarFeromonas(void)
             int from = Hormigas[k].Camino[i];
             int to = Hormigas[k].Camino[(i + 1) % NCiudades];
 
-            MatrizFeromonas[from][to] += contribution;
-            if (MatrizFeromonas[from][to] > DTAU_MAX)
-                MatrizFeromonas[from][to] = DTAU_MAX;
+            if (from >= fila_ini && from < fila_fin)
+            {
+                MatrizFeromonas[from][to] += contribution;
+                if (MatrizFeromonas[from][to] > DTAU_MAX)
+                    MatrizFeromonas[from][to] = DTAU_MAX;
+            }
 
-            MatrizFeromonas[to][from] += contribution;
-            if (MatrizFeromonas[to][from] > DTAU_MAX)
-                MatrizFeromonas[to][from] = DTAU_MAX;
+            if (to >= fila_ini && to < fila_fin)
+            {
+                MatrizFeromonas[to][from] += contribution;
+                if (MatrizFeromonas[to][from] > DTAU_MAX)
+                    MatrizFeromonas[to][from] = DTAU_MAX;
+            }
         }
     }
 }
