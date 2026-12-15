@@ -13,14 +13,14 @@ La fase 2 no puede empezar hasta que **todas** las hormigas hayan acabado la fas
 
 ## 2. Cambios en `Ant.c` y `Ant.h`
 
-Hay dos funciones nuevas:
+Se modifican las dos funciones originales: ahora reciben el rango de filas como parámetros.
 
-- **`EvaporarFeromonasFilas(fila_ini, fila_fin)`** (`Ant.c:156`): la evaporación original, pero solo en las filas `[fila_ini, fila_fin)`.
-- **`DepositarFeromonasFilas(fila_ini, fila_fin)`** (`Ant.c:178`): recorre **todas** las hormigas, pero solo suma en una casilla si su fila es del hilo:
+- **`EvaporarFeromonas(fila_ini, fila_fin)`** (`Ant.c:151`): la evaporación original, pero solo en las filas `[fila_ini, fila_fin)`.
+- **`DepositarFeromonas(fila_ini, fila_fin)`** (`Ant.c:168`): recorre **todas** las hormigas, pero solo suma en una casilla si su fila es del hilo:
   - `[from][to]` solo si `from` es una de sus filas.
   - `[to][from]` solo si `to` es una de sus filas.
 
-Además, `EvaporarFeromonas()` y `DepositarFeromonas()` llaman a las nuevas con `(0, NCiudades)`, así que funcionan igual que antes.
+Las versiones sin parámetros `(void)` ya no existen. Con `(0, NCiudades)` harían lo mismo que el original.
 
 **Por qué:** cada casilla de la matriz la escribe **un solo hilo**, así que no hay condiciones de carrera y no hace falta mutex en las feromonas.
 
@@ -131,8 +131,8 @@ En el código, estos puntos llevan las etiquetas `// Creación de hilos`, `// Fi
 | Qué | Línea |
 |---|---|
 | Construir sus hormigas y su mejor local | entre la 322 y la 345 |
-| Evaporar sus filas | 350 (la función está en `Ant.c:156`) |
-| Depositar en sus filas | 353 (la función está en `Ant.c:178`) |
+| Evaporar sus filas | 350 (la función está en `Ant.c:151`) |
+| Depositar en sus filas | 353 (la función está en `Ant.c:168`) |
 
 **Los tres puntos clave para enseñar:** la creación (línea 257), la barrera (347) y las esperas del hilo (315) y del `main` (282).
 

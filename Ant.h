@@ -46,10 +46,8 @@ int EscogerSiguienteCiudad(PtrAnt ant, int current);
 int EscogerSiguienteCiudad2(PtrAnt ant, int current);
 int SeleccionarAleatoriamenteCiudadNoVisitada(PtrAnt ant);
 int SeleccionarCiudadNoVisitadaMasCercana(PtrAnt ant, int current);
-void EvaporarFeromonas(void);
-void EvaporarFeromonasFilas(int fila_ini, int fila_fin);
-void DepositarFeromonas(void);
-void DepositarFeromonasFilas(int fila_ini, int fila_fin);
+void EvaporarFeromonas(int fila_ini, int fila_fin);
+void DepositarFeromonas(int fila_ini, int fila_fin);
 void MostrarHormiga(PtrAnt ant);
 void MostrarHormigaFichero(PtrAnt ant, FILE* fic);
 

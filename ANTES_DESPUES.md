@@ -78,9 +78,9 @@ Si cada hilo depositara solo la feromona de **sus** hormigas, dos hormigas de hi
 
 Repartiendo **por filas**, cada casilla tiene un **único dueño**, así que no hay carrera y **no hace falta mutex**.
 
-### ¿Por qué se mantienen `EvaporarFeromonas()` y `DepositarFeromonas()`?
+### ¿Por qué ya no existen `EvaporarFeromonas(void)` ni `DepositarFeromonas(void)`?
 
-Para no romper el código del profesor. Ahora simplemente llaman a la versión nueva con **todas** las filas, `(0, NCiudades)`, así que hacen lo mismo que antes. El programa concurrente no las usa: usa las versiones `...Filas`.
+Se han sustituido por las versiones con parámetros, porque el programa concurrente solo necesita esas. Si se llaman con `(0, NCiudades)`, hacen exactamente lo mismo que las originales.
 
 ---
 
@@ -94,13 +94,11 @@ void DepositarFeromonas(void);
 
 **Después**
 ```c
-void EvaporarFeromonas(void);
-void EvaporarFeromonasFilas(int fila_ini, int fila_fin);
-void DepositarFeromonas(void);
-void DepositarFeromonasFilas(int fila_ini, int fila_fin);
+void EvaporarFeromonas(int fila_ini, int fila_fin);
+void DepositarFeromonas(int fila_ini, int fila_fin);
 ```
 
-Se añaden dos prototipos nuevos: las mismas funciones, pero limitadas a un rango de filas.
+Las dos funciones reciben ahora el rango de filas `[fila_ini, fila_fin)` que le toca a cada hilo.
 
 ---
 
@@ -123,14 +121,9 @@ void EvaporarFeromonas(void)
 }
 ```
 
-**Después:** el bucle pasa a una función nueva que recorre solo las filas `[fila_ini, fila_fin)`. La función original la llama con todas las filas.
+**Después:** recibe el rango de filas y solo recorre esas.
 ```c
-void EvaporarFeromonas(void)
-{
-    EvaporarFeromonasFilas(0, NCiudades);
-}
-
-void EvaporarFeromonasFilas(int fila_ini, int fila_fin)
+void EvaporarFeromonas(int fila_ini, int fila_fin)      // <-- antes: (void)
 {
     for(int i=fila_ini; i < fila_fin; i++)          // <-- antes: i=0; i<NCiudades
     {
@@ -174,14 +167,9 @@ void DepositarFeromonas(void)
 }
 ```
 
-**Después:** cada escritura va dentro de un `if` y solo se hace si la fila es del hilo.
+**Después:** recibe el rango de filas, y cada escritura va dentro de un `if` que comprueba si la fila es del hilo.
 ```c
-void DepositarFeromonas(void)
-{
-    DepositarFeromonasFilas(0, NCiudades);
-}
-
-void DepositarFeromonasFilas(int fila_ini, int fila_fin)
+void DepositarFeromonas(int fila_ini, int fila_fin)     // <-- antes: (void)
 {
     for(int k=0; k<NHormigas; k++)
     {
@@ -397,8 +385,8 @@ Cada hilo ejecuta este código en cada iteración. Compáralo con el bucle de **
 |---|---|
 | `for(k=0; k<NHormigas; k++)` | `for(k=info->HormigaIni; k<info->HormigaFin; k++)`: solo sus hormigas |
 | `if (...) memcpy(&MejorHormiga, ...)` | Igual, pero con `MutexMejor` y una vez por hilo |
-| `EvaporarFeromonas();` | `BarreraEsperar` y después `EvaporarFeromonasFilas(sus filas)` |
-| `DepositarFeromonas();` | `DepositarFeromonasFilas(sus filas)` |
+| `EvaporarFeromonas();` | `BarreraEsperar` y después `EvaporarFeromonas(sus filas)` |
+| `DepositarFeromonas();` | `DepositarFeromonas(sus filas)` |
 
 ```c
 void *Trabajador(void *arg)
@@ -448,11 +436,11 @@ void *Trabajador(void *arg)
 
         BarreraEsperar(&Barrera);                             // NUEVO: esperar a que todas las hormigas acaben
 
-        // Se evaporan las feromonas.                         (ANTES: EvaporarFeromonas())
-        EvaporarFeromonasFilas(info->FilaIni, info->FilaFin);
+        // Se evaporan las feromonas.                         (ANTES: EvaporarFeromonas() sin parámetros)
+        EvaporarFeromonas(info->FilaIni, info->FilaFin);
 
-        // Se depositan nuevas feromonas ...                  (ANTES: DepositarFeromonas())
-        DepositarFeromonasFilas(info->FilaIni, info->FilaFin);
+        // Se depositan nuevas feromonas ...                  (ANTES: DepositarFeromonas() sin parámetros)
+        DepositarFeromonas(info->FilaIni, info->FilaFin);
 
         // Avisar al main de que este hilo ha terminado
         // Mutex

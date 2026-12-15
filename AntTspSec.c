@@ -15,13 +15,13 @@ NIF i Nombre completo autor2.
 
 #include "Ant.h"
 
-typedef struct
+typedef struct    //-> Estructura trabajo hilo
 {
     int HormigaIni, HormigaFin;
     int FilaIni, FilaFin;
 } TInfoHilo, *PtrInfoHilo;
 
-typedef struct
+typedef struct   //-> Barrera
 {
     pthread_mutex_t Mutex;
     pthread_cond_t Cond;
@@ -347,10 +347,10 @@ void *Trabajador(void *arg)
         BarreraEsperar(&Barrera);
 
         // Se evaporan las feromonas.
-        EvaporarFeromonasFilas(info->FilaIni, info->FilaFin);
+        EvaporarFeromonas(info->FilaIni, info->FilaFin);
 
         // Se depositan nuevas feromonas asociadas con los nuevos caminos/soluciones.
-        DepositarFeromonasFilas(info->FilaIni, info->FilaFin);
+        DepositarFeromonas(info->FilaIni, info->FilaFin);
 
         // Mutex
         ComprobarError(pthread_mutex_lock(&MutexControl), "[Hilo] Error en pthread_mutex_lock");
