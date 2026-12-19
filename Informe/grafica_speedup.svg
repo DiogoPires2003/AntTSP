@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="640" height="400" fill="white"/>
+<text x="320.0" y="25" text-anchor="middle" font-size="15" font-weight="bold">Speedup respecto a la versión secuencial</text>
+<line x1="70" y1="340.0" x2="610" y2="340.0" stroke="#ddd"/>
+<text x="62" y="344.0" text-anchor="end">0.0</text>
+<line x1="70" y1="282.0" x2="610" y2="282.0" stroke="#ddd"/>
+<text x="62" y="286.0" text-anchor="end">1.7</text>
+<line x1="70" y1="224.00000000000003" x2="610" y2="224.00000000000003" stroke="#ddd"/>
+<text x="62" y="228.00000000000003" text-anchor="end">3.4</text>
+<line x1="70" y1="166.0" x2="610" y2="166.0" stroke="#ddd"/>
+<text x="62" y="170.0" text-anchor="end">5.1</text>
+<line x1="70" y1="108.00000000000003" x2="610" y2="108.00000000000003" stroke="#ddd"/>
+<text x="62" y="112.00000000000003" text-anchor="end">6.8</text>
+<line x1="70" y1="50.0" x2="610" y2="50.0" stroke="#ddd"/>
+<text x="62" y="54.0" text-anchor="end">8.5</text>
+<text x="70.0" y="358" text-anchor="middle">1</text>
+<text x="147.14285714285714" y="358" text-anchor="middle">2</text>
+<text x="224.28571428571428" y="358" text-anchor="middle">3</text>
+<text x="301.42857142857144" y="358" text-anchor="middle">4</text>
+<text x="378.57142857142856" y="358" text-anchor="middle">6</text>
+<text x="455.7142857142857" y="358" text-anchor="middle">8</text>
+<text x="532.8571428571429" y="358" text-anchor="middle">12</text>
+<text x="610.0" y="358" text-anchor="middle">16</text>
+<line x1="70" y1="340" x2="610" y2="340" stroke="#333"/><line x1="70" y1="50" x2="70" y2="340" stroke="#333"/>
+<text x="340.0" y="385" text-anchor="middle">Número de hilos (-t)</text>
+<text x="18" y="195.0" text-anchor="middle" transform="rotate(-90 18 195.0)">Speedup (T_sec / T_conc)</text>
+<polyline points="70.0,305.88235294117646 147.14285714285714,271.7647058823529 224.28571428571428,237.6470588235294 301.42857142857144,203.52941176470588 378.57142857142856,135.2941176470588 455.7142857142857,67.05882352941177 532.8571428571429,67.05882352941177 610.0,67.05882352941177" fill="none" stroke="#999" stroke-dasharray="5,4"/>
+<polyline points="70.0,306.8911173106863 147.14285714285714,277.53282830546493 224.28571428571428,251.13976105837386 301.42857142857144,227.87676552916278 378.57142857142856,242.40611398630253 455.7142857142857,230.06011178931777 532.8571428571429,223.44973724511158 610.0,224.98083561261518" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+<circle cx="70.0" cy="306.8911173106863" r="3.5" fill="#2b6cb0"/>
+<circle cx="147.14285714285714" cy="277.53282830546493" r="3.5" fill="#2b6cb0"/>
+<circle cx="224.28571428571428" cy="251.13976105837386" r="3.5" fill="#2b6cb0"/>
+<circle cx="301.42857142857144" cy="227.87676552916278" r="3.5" fill="#2b6cb0"/>
+<circle cx="378.57142857142856" cy="242.40611398630253" r="3.5" fill="#2b6cb0"/>
+<circle cx="455.7142857142857" cy="230.06011178931777" r="3.5" fill="#2b6cb0"/>
+<circle cx="532.8571428571429" cy="223.44973724511158" r="3.5" fill="#2b6cb0"/>
+<circle cx="610.0" cy="224.98083561261518" r="3.5" fill="#2b6cb0"/>
+<line x1="460" y1="60" x2="485" y2="60" stroke="#2b6cb0" stroke-width="2.5"/><text x="492" y="64">tsp40 (concurrente)</text>
+<polyline points="70.0,306.4008674786903 147.14285714285714,276.1707987634676 224.28571428571428,249.23336797962867 301.42857142857144,223.89095371555626 378.57142857142856,237.0945202652055 455.7142857142857,218.79600961370187 532.8571428571429,214.69024538893 610.0,217.03855848330252" fill="none" stroke="#c05621" stroke-width="2.5"/>
+<circle cx="70.0" cy="306.4008674786903" r="3.5" fill="#c05621"/>
+<circle cx="147.14285714285714" cy="276.1707987634676" r="3.5" fill="#c05621"/>
+<circle cx="224.28571428571428" cy="249.23336797962867" r="3.5" fill="#c05621"/>
+<circle cx="301.42857142857144" cy="223.89095371555626" r="3.5" fill="#c05621"/>
+<circle cx="378.57142857142856" cy="237.0945202652055" r="3.5" fill="#c05621"/>
+<circle cx="455.7142857142857" cy="218.79600961370187" r="3.5" fill="#c05621"/>
+<circle cx="532.8571428571429" cy="214.69024538893" r="3.5" fill="#c05621"/>
+<circle cx="610.0" cy="217.03855848330252" r="3.5" fill="#c05621"/>
+<line x1="460" y1="78" x2="485" y2="78" stroke="#c05621" stroke-width="2.5"/><text x="492" y="82">tsp50 (concurrente)</text>
+<line x1="460" y1="96" x2="485" y2="96" stroke="#999" stroke-dasharray="5,4"/><text x="492" y="100">ideal (máx. 8 núcleos)</text>
+</svg>
